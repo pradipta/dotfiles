@@ -20,6 +20,13 @@ link_overrides:
     file_overrides:
       "config.yaml":
         target_dir: "~/.config/dloom"
+  # Claude Code global config. Only hand-authored files live here; the runtime
+  # state in ~/.claude (projects, sessions, cache, downloads, history) stays untracked.
+  claude:
+    target_dir: "~/.claude"
+    conditions:
+      os: [ "darwin" ]
+      hostname: [ "pradipta-s-MWCXCX4XN0" ]
   # Sublime Text user configs + scripts. Every file in sublime/ is symlinked into
   # the User package, where Sublime auto-loads .py plugins / .sublime-* files.
   sublime:
