@@ -53,7 +53,13 @@ warm_cert() {
   # valid cert untouched. MORNING_LOGIN=cli routes through ussh's terminal MFA
   # flow instead of the browser; default is the normal web flow via ssh.
   local method="${MORNING_LOGIN:-web}"
-  if [[ "$method" == "cli" && -x "$USSH_BIN" ]]; then
+  # With *no* cert at all, plain `ssh` has nothing to authenticate with, so go
+  # straight to the ussh binary — it performs the login and installs the cert.
+  if [[ -z "$left" && -x "$USSH_BIN" && "$method" != "cli" ]]; then
+    "$USSH_BIN" "$DEVPOD_HOST" true \
+      && ok "Cert issued via ussh." \
+      || warn "ussh login failed — check VPN, then run 'desk go' manually."
+  elif [[ "$method" == "cli" && -x "$USSH_BIN" ]]; then
     "$USSH_BIN" --ussh-login-method cli "$DEVPOD_HOST" true \
       && ok "Cert renewed (cli MFA)." \
       || warn "cli renewal failed — run 'desk go' manually to re-issue."
