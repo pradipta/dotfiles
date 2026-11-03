@@ -1,0 +1,17 @@
+{
+	"bold_folder_labels": true,
+	"draw_white_space":
+	[
+		"selection"
+	],
+	"ensure_newline_at_eof_on_save": true,
+	"font_size": 21,
+	"highlight_line": true,
+	"rulers":
+	[
+		80,
+		120
+	],
+	"scroll_past_end": true,
+	"trim_trailing_white_space_on_save": "all",
+}

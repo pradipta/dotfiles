@@ -18,7 +18,9 @@
       "Bash(awk '{print $5\"\\\\t\"$9}')",
       "Bash(awk '{print $9}')",
       "Bash(command -v dloom)",
-      "Bash(grep -iE 'readme|\\\\.go$|example|config')"
+      "Bash(grep -iE 'readme|\\\\.go$|example|config')",
+      "Skill(slack:search-slack)",
+      "Skill(uber-reviewer:ureview)"
     ]
   }
 }
