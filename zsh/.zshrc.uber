@@ -61,6 +61,24 @@ morning() {
   command claude --dangerously-skip-permissions "/morning" "$@"
 }
 
+yabu() {
+    local aud="${YABU_AUD:-u4b-admin-experiences-product}"
+    local auth rc
+    auth="$(umask 077; mktemp -t yabu-auth.XXXXXX)" || return 1
+
+    if ! usso -utoken utoken -aud "$aud" -force -print 2>/dev/null \
+      | jq -e '{headers: {"utoken-caller": .shp_utoken}, baggage: {"utoken-actor": .fwd_utoken}}' >"$auth"; then
+      rm -f "$auth"
+      echo "yabu: failed to mint uToken (run 'usso -ussh usso' to re-login?)" >&2
+      return 1
+    fi
+
+    yab -y "$auth" --jaeger "$@"
+    rc=$?
+    rm -f "$auth"
+    return $rc
+}
+
 alias codex="aifx agent run codex"
 alias codex-app="aifx agent run codex app"
 alias cx=codex
