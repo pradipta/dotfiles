@@ -58,7 +58,7 @@ morning() {
     return 1
   fi
   echo
-  command claude --model 'claude-opus-5' --dangerously-skip-permissions "/morning" "$@"
+  command claude --dangerously-skip-permissions "/morning" "$@"
 }
 
 alias codex="aifx agent run codex"
@@ -75,3 +75,20 @@ alias acf="arh checkout first"
 alias acl="arh checkout last"
 alias arhl="arh lint"
 alias arhp="arh publish"
+
+
+# Setup environment variables
+
+export JAVA_HOME="$(/usr/libexec/java_home -v17)"
+export ANDROID_HOME=~/android-sdk
+export ANDROID_NDK=~/android-ndk
+export ANDROID_NDK_HOME=~/android-ndk
+
+# Add env vars to PATH
+export PATH=$JAVA_HOME/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH
+
+# pyenv: put its shims ahead of Homebrew's python3. bazelw (android-code) needs Python < 3.12.1.
+# The repo's .python-version picks 3.11.
+export PYENV_ROOT="$HOME/.pyenv"
+[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init - zsh)"
