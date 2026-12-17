@@ -43,9 +43,9 @@ desk() {
     ssh "$host"
 }
 
-alias claude="claude --model 'claude-opus-5'"
+alias claude="claude"
 alias cc=claude
-alias cc-auto="claude --model 'claude-opus-5' --dangerously-skip-permissions"
+alias cc-auto="claude --dangerously-skip-permissions"
 
 morning() {
   # Claude Code needs a live ussh cert to start, so warm it *before* launching.
